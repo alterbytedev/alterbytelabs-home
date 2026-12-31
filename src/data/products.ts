@@ -27,8 +27,8 @@ const shots = (group: string, list: [string, string][]): Shot[] =>
 
 export const products: Product[] = [
   {
-    slug: "jumphost",
-    name: "Prisma Jumphost",
+    slug: "omni-jumphost",
+    name: "Omni Jumphost",
     kind: "Remote access",
     tagline:
       "A jump host in the browser: SSH, Telnet, RDP, file transfer and browsers on the jump host, without a client on your computer.",
