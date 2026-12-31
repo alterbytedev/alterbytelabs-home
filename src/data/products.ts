@@ -16,6 +16,8 @@ export type Product = {
   /** Picked for the top of the page, under the hero. */
   picks: string[];
   features: Feature[];
+  /** How it works: each flow is a short row of steps, drawn with arrows between them. */
+  how?: { title: string; steps: string[] }[];
   install?: { note: string; code: string };
   shots: Shot[];
 };
@@ -50,6 +52,11 @@ export const products: Product[] = [
       { title: "Access per host, with an end date", text: "Grant a host or a folder to a person or a group, with an optional last day.", shot: "access" },
       { title: "SSH keys without copying secrets", text: "Generate or bring a key. The private key is saved encrypted and never shown; a script puts the public key on the server.", shot: "ssh-key-script" },
       { title: "Audit log and recordings", text: "Notes before each connection, a log that exports to CSV, and a replay of what was on screen.", shot: "recording" },
+      { title: "Recordings on your own storage", text: "Each finished recording is copied to S3, SFTP, SMB or WebDAV. A test checks it before it is saved, and a short how-to is behind “?”.", shot: "recording-settings" },
+    ],
+    how: [
+      { title: "A connection", steps: ["You sign in, in the browser", "The app checks what you may open", "The gateway signs in to the host, so you never see the password", "SSH, Telnet, RDP or a browser"] },
+      { title: "A recording", steps: ["The session is recorded", "The session ends", "If you set a storage, a copy goes there, and is tried again while it is off", "The audit log plays it"] },
     ],
     install: {
       note: "On a new Debian 13 server with sudo. The script asks how people reach the jump host and starts everything.",
@@ -60,7 +67,7 @@ export const products: Product[] = [
       ...shots("Sessions", [["ssh", "SSH terminal"], ["telnet", "Telnet terminal"], ["rdp", "Remote desktop over RDP"], ["browser-private", "Private browser"], ["browser-shared", "Public browser"], ["browser-shared-second-user", "Public browser, a second user"]]),
       ...shots("SSH keys", [["ssh-key-own", "Bring your own key"], ["ssh-key-made", "Public key of a new key"], ["ssh-key-list", "All keys"], ["ssh-key-script", "Put the key on a server"]]),
       ...shots("Users and access", [["user-add", "Add a user"], ["user-link", "One-time password link"], ["access", "Access to a host"]]),
-      ...shots("Audit", [["notes-before-connect", "Notes before connecting"], ["activity", "Audit log"], ["recording", "Recording of an SSH session"], ["recording-browser", "Recording of a browser"], ["recording-settings", "What is recorded"]]),
+      ...shots("Audit", [["notes-before-connect", "Notes before connecting"], ["activity", "Audit log"], ["recording", "Recording of an SSH session"], ["recording-browser", "Recording of a browser"], ["recording-settings", "What is recorded"], ["recording-storage", "Remote storage of recordings"], ["recording-storage-help", "How to set up the storage"]]),
       ...shots("Install", [["install-ip", "Install script, by IP address"], ["install-load-balancer", "Install script, behind a load balancer"], ["install-first-account", "The first account"]]),
     ],
   },

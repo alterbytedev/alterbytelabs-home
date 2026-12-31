@@ -15,7 +15,7 @@ type Props = { product: Product };
 const { product } = Astro.props;
 const count = product.shots.length;
 const groups = [...new Set(product.shots.map(s => s.group))];
-const nav = [["overview", "Overview"], ["features", "Features"], ["gallery", `Gallery (${count})`], ...(product.install ? [["install", "Install"]] : [])];
+const nav = [["overview", "Overview"], ["features", "Features"], ...(product.how ? [["how", "How it works"]] : []), ["gallery", `Gallery (${count})`], ...(product.install ? [["install", "Install"]] : [])];
 const next = products[(products.indexOf(product) + 1) % products.length]!;
 ---
 
@@ -83,6 +83,25 @@ const next = products[(products.indexOf(product) + 1) % products.length]!;
         ))}
       </ul>
     </section>
+
+    {product.how && (
+      <section id="how" class="wide-layout border-border border-t py-10">
+        <h2 class="section-title">How it works</h2>
+        {product.how.map(flow => (
+          <div class="mt-6">
+            <h3 class="font-mono text-xs uppercase">{flow.title}</h3>
+            <ol class="mt-3 flex flex-col gap-1 md:flex-row md:items-stretch md:gap-2">
+              {flow.steps.map((step, index) => (
+                <Fragment>
+                  {index > 0 && <li aria-hidden="true" class="text-accent self-center font-mono max-md:rotate-90">→</li>}
+                  <li class="border-border bg-muted mono-text text-foreground flex flex-1 items-center justify-center border p-4 text-center max-md:w-full">{step}</li>
+                </Fragment>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </section>
+    )}
 
     <section id="gallery" class="bg-muted border-border border-y py-10">
       <div class="wide-layout">
