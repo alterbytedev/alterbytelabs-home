@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Cover from "@/components/Cover.astro";
+import { products } from "@/data/products";
+import { site } from "@/data/site";
+import { getShot } from "@/utils/shots";
+
+const total = products.reduce((sum, p) => sum + p.shots.length, 0);
+const principles = [
+  ["Open source", "Every tool is MIT licensed. Read the code, change it, run it for your own work."],
+  ["On your own server", "Your hosts, accounts and logs stay with you. No service of ours in between."],
+  ["Built to be used", "Short install, clear screens and safe defaults, made for problems we meet ourselves."],
+];
+---
+
+<Layout>
+  <main id="main-content">
+    <section class="wide-layout border-border grid gap-8 border-b py-12 md:py-20 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:items-end">
+      <h1 class="display-title max-w-[18ch]">We build open source tools that are useful.</h1>
+      <div>
+        <p class="mono-text">AlterByte Labs is a small lab for networking, security and software. We make the tools we want on our own servers, and publish them for everyone.</p>
+        <p class="mt-6 flex flex-wrap gap-2">
+          <a class="pill-solid" href="#products">See the products</a>
+          <a class="pill" href={site.github}>GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="products" class="wide-layout py-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="section-title">Products</h2>
+        <p class="mono-text">{products.length} tools · {total} screenshots</p>
+      </div>
+      <ul class="mt-6 grid gap-x-[30px] gap-y-12 md:grid-cols-2">
+        {products.map(product => {
+          const hero = getShot(product, product.hero);
+          return (
+            <li class="row-span-5 grid grid-rows-subgrid gap-y-0">
+              <a href={`/${product.slug}/`} class="group relative block">
+                <Cover {...product.cover} />
+                <span class="card-tag absolute end-2 bottom-[9px] border-white bg-white text-black">{product.kind}</span>
+              </a>
+              <a href={`/${product.slug}/`} class="border-border hover:border-accent block aspect-[16/10] overflow-hidden border border-t-0">
+                <Image src={hero.image} alt={`${product.name}: ${hero.title}`} widths={[480, 800, 1200]} sizes="(min-width: 768px) 50vw, 100vw" class="h-full w-full object-cover object-top" />
+              </a>
+              <h3 class="card-title mt-5"><a class="hover:text-accent" href={`/${product.slug}/`}>{product.name}</a></h3>
+              <p class="mono-text mt-2">{product.tagline}</p>
+              <p class="mt-4 flex flex-wrap gap-2 self-start">
+                <a class="pill-solid" href={`/${product.slug}/`}>Overview</a>
+                <a class="pill" href={`/${product.slug}/#gallery`}>Gallery · {product.shots.length} screenshots</a>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section class="wide-layout py-10">
+      <h2 class="section-title">How we work</h2>
+      <ul class="border-border mt-6 grid border md:grid-cols-3">
+        {principles.map(([title, text]) => (
+          <li class="border-border p-6 not-last:border-b md:not-last:border-e md:not-last:border-b-0">
+            <h3 class="card-title">{title}</h3>
+            <p class="mono-text mt-2">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wide-layout py-10">
+      <div class="border-border flex flex-wrap items-center justify-between gap-4 border p-6">
+        <div>
+          <h2 class="card-title">Notes from the lab</h2>
+          <p class="mono-text mt-1">What we learn about networking, security and software is on the blog.</p>
+        </div>
+        <a class="pill" href={site.blog}>Read the blog</a>
+      </div>
+    </section>
+  </main>
+</Layout>

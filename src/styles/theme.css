@@ -1,0 +1,48 @@
+/* Register design tokens for Tailwind v4 */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-app: var(--font-text);
+  --font-mono: var(--font-code);
+  /* Phone up to 767px, tablet up to 1024px, desktop above. */
+  --breakpoint-lg: 1025px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-md: 768px;
+  --breakpoint-sm: 640px;
+}
+
+/* Light theme values */
+/* Bring Inter Tight to the width and weight of PP Neue Montreal, the font this
+   layout was measured with. With that font, use 0em, 0em and 400. */
+:root {
+  --fit: -0.023em;
+  --fit-title: -0.008em;
+  --text-weight: 300;
+}
+
+:root,
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #000000;
+  --accent: #2478e0;
+  --accent-foreground: #ffffff;
+  --muted: #f7f7f7;
+  --muted-foreground: #555555;
+  --border: #d9d9d9;
+}
+
+/* Dark theme values */
+[data-theme="dark"] {
+  --background: #111111;
+  --foreground: #ffffff;
+  --accent: #5a9cec;
+  --accent-foreground: #0b0d10;
+  --muted: #1d1d1d;
+  --muted-foreground: #aaaaaa;
+  --border: #333333;
+}

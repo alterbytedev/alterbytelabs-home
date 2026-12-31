@@ -1,0 +1,33 @@
+---
+// The dot cover of the blog, for a product.
+import { getTopic } from "@/utils/topics";
+import { dotText } from "@/utils/dotText";
+
+type Props = { text: string; topic: string; ratio?: number };
+const { text, topic, ratio = 2 } = Astro.props;
+const { background, ink, draw } = getTopic(topic);
+
+const width = 740;
+const height = Math.round(width / ratio);
+const cx = width / 2;
+const cy = height / 2;
+const reach = height * 0.36;
+const n = (value: number) => Number(value.toFixed(1));
+
+let grid = "";
+for (let x = (width % 37) / 2; x < width; x += 37) grid += `M${n(x)} 0V${height}`;
+for (let y = (height % 37) / 2; y < height; y += 37) grid += `M0 ${n(y)}H${width}`;
+
+const { lines, nodes } = draw({ width, height, cx, cy, reach });
+const { dots, radius } = dotText(text, width, height);
+---
+
+<svg viewBox={`0 0 ${width} ${height}`} class="block h-auto w-full" aria-hidden="true">
+  <rect width={width} height={height} fill={background}></rect>
+  <path d={grid} stroke={ink} stroke-opacity="0.1"></path>
+  <path d={lines} fill="none" stroke={ink} stroke-opacity="0.35"></path>
+  <g fill={ink}>{nodes.map(({ x, y }) => <circle cx={n(x)} cy={n(y)} r="3.5" />)}</g>
+  <g fill={ink} stroke={background} stroke-width="1.5" paint-order="stroke">
+    {dots.map(({ x, y }) => <circle cx={n(x)} cy={n(y)} r={n(radius)} />)}
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+---
+// A screenshot that opens the gallery viewer. All have the same 16:10 frame.
+import { Image } from "astro:assets";
+import type { Product } from "@/data/products";
+import { getShot } from "@/utils/shots";
+
+type Props = { product: Product; file: string; eager?: boolean; sizes?: string; class?: string };
+const { product, file, eager = false, sizes = "(min-width: 1025px) 33vw, 100vw", class: className } = Astro.props;
+const { image, title, index } = getShot(product, file);
+---
+
+<button
+  type="button"
+  data-shot={index}
+  aria-label={`Enlarge: ${title}`}
+  class:list={["border-border bg-muted hover:border-accent group relative block aspect-[16/10] w-full overflow-hidden border", className]}
+>
+  <Image
+    src={image}
+    alt={title}
+    widths={[480, 800, 1200, 1800].filter(w => w <= image.width)}
+    sizes={sizes}
+    loading={eager ? "eager" : "lazy"}
+    class:list={["h-full w-full", image.height > image.width * 0.75 ? "object-contain" : "object-cover object-top"]}
+  />
+  <span class="card-tag absolute end-2 bottom-2 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">Enlarge</span>
+</button>
