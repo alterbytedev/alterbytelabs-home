@@ -42,7 +42,7 @@ export const products: Product[] = [
       ["Runs on", "Debian 13, Docker"],
       ["License", "MIT"],
     ],
-    links: [{ label: "GitHub", href: "https://github.com/alterbytedev/prisma-jumphost" }],
+    links: [{ label: "GitHub", href: "https://github.com/alterbytedev/OmniJumphost" }],
     hero: "activity",
     picks: ["ssh", "rdp", "hosts"],
     features: [
@@ -60,7 +60,7 @@ export const products: Product[] = [
     ],
     install: {
       note: "On a new Debian 13 server with sudo. The script asks how people reach the jump host and starts everything.",
-      code: "sudo apt-get update && sudo apt-get install -y git openssl\ngit clone -b m0 https://github.com/alterbytedev/prisma-jumphost.git\ncd prisma-jumphost\nsudo ./scripts/install-jumphost.sh",
+      code: "sudo apt-get update && sudo apt-get install -y git openssl\ngit clone https://github.com/alterbytedev/OmniJumphost.git\ncd OmniJumphost\nsudo ./scripts/install-jumphost.sh",
     },
     shots: [
       ...shots("Hosts", [["hosts", "All hosts"], ["hosts-folder", "Hosts of a folder"], ["host-add", "Add a host"]]),
@@ -73,12 +73,12 @@ export const products: Product[] = [
   },
   {
     slug: "portslash",
-    name: "portslash",
+    name: "Portslash",
     kind: "Reverse proxy",
     tagline:
       "A self-hosted Nginx web GUI: a reverse proxy manager that gives every app on your server its own web address.",
     overview: [
-      "You have apps running on ports. portslash gives each one a web address, decides who may open it, and tells you when one stops. No Nginx files to edit, no Docker.",
+      "You have apps running on ports. Portslash gives each one a web address, decides who may open it, and tells you when one stops. No Nginx files to edit, no Docker.",
       "Use a path or a subdomain, protect apps with a sign-in, and reach them through Cloudflare Tunnel, Tailscale Funnel, a domain with Let's Encrypt, or an IP address.",
     ],
     cover: { text: "PORTSLASH", topic: "networking" },
@@ -87,7 +87,7 @@ export const products: Product[] = [
       ["Runs on", "Debian 12+, Ubuntu 22.04+"],
       ["License", "MIT"],
     ],
-    links: [{ label: "GitHub", href: "https://github.com/alterbytedev/portslash-nginx-proxy" }],
+    links: [{ label: "GitHub", href: "https://github.com/alterbytedev/PortslashProxy" }],
     hero: "routes",
     picks: ["add-route", "not-responding", "setup-address"],
     features: [
@@ -100,7 +100,7 @@ export const products: Product[] = [
     ],
     install: {
       note: "It asks nothing, installs what is missing and prints a link to the setup wizard.",
-      code: "git clone https://github.com/alterbytedev/portslash-nginx-proxy.git\ncd portslash-nginx-proxy\nsudo ./setup.sh",
+      code: "git clone https://github.com/alterbytedev/PortslashProxy.git\ncd PortslashProxy\nsudo ./setup.sh",
     },
     shots: [
       ...shots("Routes", [["routes", "Dashboard with all routes"], ["add-route", "Add a route"], ["rename", "Rename, with a redirect"], ["how-it-works", "How routes work"], ["not-responding", "Where an app breaks"], ["notification", "An app is not responding"]]),
@@ -147,7 +147,7 @@ export const products: Product[] = [
   },
   {
     slug: "dense-ui",
-    name: "Alterbyte UI",
+    name: "Dense UI by Alterbyte",
     kind: "UI components",
     tagline:
       "Dense UI components for ops consoles and admin apps. React and TypeScript, ready for Tailwind CSS.",

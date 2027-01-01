@@ -1,7 +1,7 @@
 # alterbytelabs-home
 
 The home page of AlterByte Labs: what it is and what it makes. Same look as the blog
-(`../my-tech-notes`). Astro + Tailwind.
+(`../alterbytelabs-blog`). Astro + Tailwind.
 
 ```bash
 pnpm install
